@@ -1,0 +1,11 @@
+{
+  "name": "mistral-newyear",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive New Year fireworks playground with generative music and personalized greeting cards.",
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/fireworks.js && node --check src/audio.js && node --check src/card.js && node --check src/config.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A tiny interactive New Year fireworks studio with generative music and personalized greeting cards.">
+    <meta name="theme-color" content="#070813">
+    <title>Mistral New Year — Make a little magic</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070813'/%3E%3Cpath d='M32 8l4.8 19.2L56 32l-19.2 4.8L32 56l-4.8-19.2L8 32l19.2-4.8z' fill='%23c4b5fd'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body data-theme="midnight">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="header">
+      <a class="brand" href="./" aria-label="Mistral New Year home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2l2.7 11.3L30 16l-11.3 2.7L16 30l-2.7-11.3L2 16l11.3-2.7z" fill="currentColor"/>
+        </svg>
+        <span>MISTRAL <span class="brand-light">NEW YEAR</span></span>
+      </a>
+      <span class="edition">A little magic, on us <span aria-hidden="true">✦</span></span>
+    </header>
+
+    <main class="experience">
+      <section class="greeting" aria-labelledby="greeting-title">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A SMALL CELEBRATION FOR YOU</p>
+        <h1 id="greeting-title">New year.<br><em>Brilliant you.</em></h1>
+        <p class="greeting-copy">Happy New Year, <strong id="recipient">friend</strong>. Here’s to fresh starts, bright skies, and a little more magic in the everyday.</p>
+        <p id="greeting-message" class="greeting-message">May the year ahead bring you bright ideas, bold adventures, and people who make you smile.</p>
+        <div class="actions">
+          <button class="button button-primary" id="finale-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></svg>
+            Launch the finale
+          </button>
+          <button class="button button-secondary" id="save-card" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 15v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Save card
+          </button>
+        </div>
+        <p class="hint"><span class="hint-dot" aria-hidden="true"></span> Click anywhere to paint the sky</p>
+      </section>
+
+      <aside class="studio" aria-label="Fireworks studio">
+        <div class="studio-header">
+          <div>
+            <p class="panel-kicker">MAKE IT YOURS</p>
+            <h2>Fireworks studio</h2>
+          </div>
+          <span class="live-badge"><span aria-hidden="true"></span> LIVE</span>
+        </div>
+
+        <form id="controls">
+          <div class="field">
+            <label for="name">Who are we celebrating?</label>
+            <input id="name" name="name" type="text" value="friend" maxlength="24" autocomplete="off" placeholder="Your favorite person">
+          </div>
+          <div class="field">
+            <label for="message">Leave a little wish</label>
+            <textarea id="message" name="message" rows="3" maxlength="160">May the year ahead bring you bright ideas, bold adventures, and people who make you smile.</textarea>
+          </div>
+          <div class="field">
+            <label for="theme">Color story</label>
+            <div class="select-wrap">
+              <select id="theme" name="theme">
+                <option value="midnight">Midnight dream</option>
+                <option value="aurora">Northern aurora</option>
+                <option value="ember">Golden ember</option>
+                <option value="sakura">Sakura sky</option>
+              </select>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="intensity">Sparkle intensity</label>
+              <output id="intensity-value" for="intensity">55%</output>
+            </div>
+            <input id="intensity" name="intensity" type="range" min="10" max="100" value="55">
+            <div class="range-labels" aria-hidden="true"><span>Soft glow</span><span>Full sparkle</span></div>
+          </div>
+          <div class="sound-row">
+            <div>
+              <span class="sound-title">Generative soundtrack</span>
+              <span class="sound-subtitle">A tiny ambient melody, composed live</span>
+            </div>
+            <button class="switch" id="music-toggle" type="button" role="switch" aria-checked="false" aria-label="Generative soundtrack">
+              <span class="switch-track" aria-hidden="true"><span></span></span>
+              <span id="music-state">Off</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="studio-footer">
+          <p id="status" role="status" aria-live="polite">Your sky is ready.</p>
+          <div class="studio-links">
+            <button id="copy-button" type="button">Copy share link</button>
+            <span aria-hidden="true">·</span>
+            <button id="reset-button" type="button">Reset</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Made for fresh beginnings <span class="footer-year">— <span id="year"></span></span></span>
+      <span class="shortcuts"><kbd>F</kbd> finale <span>·</span> <kbd>M</kbd> music</span>
+    </footer>
+    <noscript><p class="noscript">Enable JavaScript to launch the fireworks and create your card.</p></noscript>
+  </body>
+</html>
